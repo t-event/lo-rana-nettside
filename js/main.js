@@ -24,9 +24,15 @@
   navLinks.addEventListener('click', function (e) {
     if (e.target.closest('a')) setMenu(false);
   });
-  document.addEventListener('click', function (e) {
+  document.addEventListener('pointerdown', function (e) {
+    if (!navLinks.classList.contains('open')) return;
     if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) setMenu(false);
   });
+  // Lukk menyen hvis vinduet blir bredt nok til vanlig meny
+  var mobileMenu = window.matchMedia('(max-width: 960px)');
+  var onMediaChange = function (e) { if (!e.matches) setMenu(false); };
+  if (mobileMenu.addEventListener) mobileMenu.addEventListener('change', onMediaChange);
+  else if (mobileMenu.addListener) mobileMenu.addListener(onMediaChange);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenu(false, true);
   });
@@ -40,7 +46,8 @@
 
   // ── Like høye kjernesak-kort (bare når de står ved siden av hverandre) ──
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'));
-  function equalizeCardHeights() {
+  function equalizeCardHeights() { window.requestAnimationFrame(doEqualize); }
+  function doEqualize() {
     cards.forEach(function (c) { c.style.minHeight = ''; });
     var multiColumn = cards.length > 1 && cards[0].offsetTop === cards[1].offsetTop;
     if (!multiColumn) return;
@@ -66,6 +73,7 @@
   document.querySelectorAll('[data-embed]').forEach(function (box) {
     var btn = box.querySelector('.embed-load');
     if (!btn) return;
+    btn.hidden = false; // knappen virker bare med JavaScript
     btn.addEventListener('click', function () {
       var iframe = document.createElement('iframe');
       iframe.className = 'embed-frame';
@@ -91,6 +99,17 @@
       box.replaceWith(iframe);
       iframe.focus();
     });
+  });
+
+  // ── Utskrift: vis all tekst bak «Les mer» ──
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = Array.prototype.filter.call(document.querySelectorAll('.card-more'), function (d) { return !d.open; });
+    openedForPrint.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (d) { d.open = false; });
+    openedForPrint = [];
   });
 
   // ── Årstall i bunnteksten ──

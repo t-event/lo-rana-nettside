@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Sikkerhet: siden får bare hente filer fra seg selv, og vise innhold fra Facebook/Google først når besøkende klikker -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.facebook.com https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; frame-src https://www.facebook.com https://www.google.com https://consent.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <title>LO i Rana og omegn – LOs lokalorganisasjon i Rana-regionen</title>
-  <meta name="description" content="LOs lokalorganisasjon for Rana, Hemnes, Nesna og Lurøy. Trenger du hjelp på jobben? Se hvordan tillitsvalgt og forbundet ditt hjelper deg." />
+  <meta name="description" content="LOs lokalorganisasjon for Rana, Hemnes, Nesna og Lurøy. Vi behandler ikke enkeltsaker – se hvem som hjelper deg på jobben." />
   <link rel="canonical" href="https://lo-rana.no/" />
 
   <!-- Deling på Facebook, LinkedIn o.l. -->
@@ -66,6 +66,7 @@
   <link rel="preload" href="assets/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/main.js" defer></script>
+  <noscript><link rel="stylesheet" href="css/nojs.css" /></noscript>
 </head>
 <body>
 
@@ -134,7 +135,7 @@
         <p class="section-label">Om oss</p>
         <h2 class="section-title" id="om-oss-heading">LO i Rana og omegn</h2>
         <div class="section-rule"></div>
-        <p>LO i Rana og omegn er LOs lokalorganisasjon for Rana, Hemnes, Nesna og Lurøy. Vi samler LO-fagforeningene i regionen på tvers av bransjer, og arbeider for gode lønns- og arbeidsvilkår, trygge arbeidsplasser og et rettferdig samfunn.</p>
+        <p>LO i Rana og omegn er LOs lokalorganisasjon for Rana, Hemnes, Nesna og Lurøy. Vi samler LO-fagforeningene i regionen på tvers av bransjer og arbeider for gode lønns- og arbeidsvilkår, trygge arbeidsplasser og et rettferdig samfunn.</p>
         <p>Vi er en del av Landsorganisasjonen i Norge (LO) – Norges største arbeidstakerorganisasjon med over én million medlemmer.</p>
         <a class="btn btn-red" href="#hjelp">Hvem kan hjelpe meg?</a>
       </div>
@@ -142,7 +143,7 @@
       <!-- Statistikk-kort -->
       <div class="om-oss-stat-block">
         <div class="stat-card accent">
-          <p class="stat-number">1 mill.+</p>
+          <p class="stat-number">1 million+</p>
           <p class="stat-label">LO-medlemmer i Norge</p>
         </div>
         <div class="stat-card">
@@ -170,7 +171,7 @@
 -->
 <section id="hjelp" aria-labelledby="hjelp-heading">
   <div class="container">
-    <p class="section-label">Medlemshjelp</p>
+    <p class="section-label">Hvem hjelper deg?</p>
     <h2 class="section-title" id="hjelp-heading">Trenger du hjelp på jobben?</h2>
     <div class="section-rule"></div>
 
@@ -191,13 +192,13 @@
       </li>
       <li class="hjelp-step">
         <h3>Kontakt fagforeningen eller forbundet ditt</h3>
-        <p>Har du ikke tillitsvalgt, eller trenger du mer hjelp? Ta kontakt med din lokale fagforening eller forbundet direkte.</p>
+        <p>Har du ikke tillitsvalgt eller trenger du mer hjelp? Ta kontakt med din lokale fagforening eller forbundet direkte.</p>
         <div class="forbund-links">
           <a class="forbund-link" href="https://www.fagforbundet.no/">Fagforbundet</a>
           <a class="forbund-link" href="https://www.fellesforbundet.no/">Fellesforbundet</a>
           <a class="forbund-link" href="https://styrke.no/">Forbundet Styrke</a>
           <a class="forbund-link" href="https://hk.no/">Handel og Kontor</a>
-          <a class="forbund-link" href="https://elogit.no/">EL og IT</a>
+          <a class="forbund-link" href="https://elogit.no/">EL og IT Forbundet</a>
           <a class="forbund-link alle" href="https://www.lo.no/hvem-vi-er/forbundene/">Alle LO-forbund ›</a>
         </div>
       </li>
@@ -232,7 +233,7 @@
           <svg viewBox="0 0 24 24"><path d="M1 21h12v2H1zM5.245 8.07l2.83-2.827 14.14 14.142-2.828 2.828zM12.317 1l5.657 5.656-2.83 2.83-5.654-5.66zM3.825 9.485l5.657 5.657-2.828 2.828-5.657-5.657z"/></svg>
         </div>
         <h3>Faglige rettigheter</h3>
-        <p>Vi samler fagforeningene i regionen og står sammen for tariffavtaler, trygge arbeidsplasser og rettigheter i arbeidslivet.</p>
+        <p>Vi samler fagforeningene i regionen og kjemper for tariffavtaler, trygge arbeidsplasser og rettigheter i arbeidslivet.</p>
         <details class="card-more">
           <summary><span class="hint-open">Les mer</span><span class="hint-close">Lukk</span><span class="visually-hidden"> om faglige rettigheter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
           <p class="prose">Tariffavtalene forhandles av LO-forbundene. Har du spørsmål om lønn, arbeidstid eller rettigheter på din arbeidsplass, er det tillitsvalgt, fagforeningen eller forbundet ditt som hjelper deg. <a href="#hjelp">Se hvem du skal kontakte</a>.</p>
@@ -244,7 +245,7 @@
           <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
         </div>
         <h3>Solidaritet og fellesskap</h3>
-        <p>Gjennom samhold skaper vi et sterkere arbeidsliv. Sammen står vi sterkere enn hver for oss.</p>
+        <p>Gjennom samhold skaper vi et bedre arbeidsliv – sammen står vi sterkere enn hver for oss.</p>
         <details class="card-more">
           <summary><span class="hint-open">Les mer</span><span class="hint-close">Lukk</span><span class="visually-hidden"> om solidaritet og fellesskap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
           <p>Vi arrangerer 1. mai-markeringen i Mo i Rana og samler LO-medlemmer til felles møter og arrangementer gjennom hele året. Fellesskapet er vår viktigste styrke.</p>
@@ -256,10 +257,10 @@
           <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 14H8v-2h8v2zm0-4H8v-2h8v2zm0-4H8V6h8v2z"/></svg>
         </div>
         <h3>Opplæring og kunnskap</h3>
-        <p>Vi samarbeider med forbundene og AOF om kurs og kompetanseheving, slik at tillitsvalgte og medlemmer kan ivareta sine rettigheter.</p>
+        <p>Vi samarbeider med forbundene og LO om kurs og kompetanseheving, slik at tillitsvalgte og medlemmer kan ivareta sine rettigheter.</p>
         <details class="card-more">
           <summary><span class="hint-open">Les mer</span><span class="hint-close">Lukk</span><span class="visually-hidden"> om opplæring og kunnskap</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
-          <p>Kurs for tillitsvalgte får du gjennom forbundet ditt og AOF. Kurs og seminarer vi arrangerer lokalt, kunngjør vi på Facebook-siden vår.</p>
+          <p class="prose">Kurs for tillitsvalgte og verneombud får du gjennom forbundet ditt og <a href="https://kurs.lo.no/">LO Kompetanse</a>. Kurs og seminarer vi arrangerer lokalt, kunngjør vi på Facebook-siden vår.</p>
         </details>
       </article>
 
@@ -310,7 +311,8 @@
           <svg class="embed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
           <p class="prose">Se de siste innleggene fra Facebook-siden vår her. Når du trykker på knappen, hentes innhold fra Facebook (Meta), som kan registrere besøket ditt. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
           <div class="embed-actions">
-            <button type="button" class="btn btn-red embed-load">Vis innlegg fra Facebook</button>
+            <button type="button" class="btn btn-red embed-load" hidden>Vis innlegg fra Facebook</button>
+            <a class="btn btn-outline-red" href="https://www.facebook.com/LORanaogomegn/">Åpne Facebook-siden</a>
           </div>
         </div>
       </div>
@@ -413,35 +415,35 @@
     blir kontaktet om enkeltsaker. Henvendelser går til lo-rana@lo-rana.no.
   - Nytt bilde: lagre som 600×600 px JPEG i assets/styret/ med navn som «fornavn-etternavn.jpg»
     (små bokstaver, bindestrek, ingen æøå), og bytt ut <div class="styre-initialer">...</div>
-    med <img src="assets/styret/fornavn-etternavn.jpg" alt="Fullt navn" width="600" height="600" loading="lazy" />
+    med <img src="assets/styret/fornavn-etternavn.jpg" alt="" width="600" height="600" loading="lazy" />
   - Nytt styremedlem: kopier en hel <li class="styre-card">-blokk og endre navn og rolle.
 -->
 <section id="styre" aria-labelledby="styre-heading">
   <div class="container">
-    <p class="section-label">Tillitsvalgte</p>
+    <p class="section-label">Organisasjon</p>
     <h2 class="section-title" id="styre-heading">Styret i LO i Rana og omegn</h2>
     <div class="section-rule"></div>
-    <p class="section-intro prose">Styret består av valgte representanter fra LO-fagforeningene i regionen. Henvendelser til styret sendes til <a href="mailto:lo-rana@lo-rana.no">lo-rana@lo-rana.no</a>. Gjelder det din egen arbeidsplass? <a href="#hjelp">Se hvem som kan hjelpe deg</a>.</p>
+    <p class="section-intro prose">Styret består av valgte representanter fra LO-fagforeningene i regionen. Gjelder det din egen arbeidsplass? <a href="#hjelp">Se hvem som kan hjelpe deg</a>. Andre henvendelser til styret sendes til <a href="mailto:lo-rana@lo-rana.no">lo-rana@lo-rana.no</a>.</p>
 
     <h3 class="styre-section-heading">Arbeidsutvalg</h3>
     <ul class="styre-grid" role="list">
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/remi-andre-knapstad.jpg" alt="Remi André Knapstad" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/remi-andre-knapstad.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Remi André Knapstad</p>
         <p class="styre-card-role">Leder</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/mathias-tustervatn.jpg" alt="Mathias Tustervatn" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/mathias-tustervatn.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Mathias Tustervatn</p>
         <p class="styre-card-role">Nestleder</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/roger-ranfjordnes.jpg" alt="Roger Ranfjordnes" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/roger-ranfjordnes.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Roger Ranfjordnes</p>
         <p class="styre-card-role">Sekretær</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/ginni-asphaug-alte.jpg" alt="Ginni Asphaug Alte" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/ginni-asphaug-alte.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Ginni Asphaug Alte</p>
         <p class="styre-card-role">Kasserer</p>
       </li>
@@ -450,12 +452,12 @@
     <h3 class="styre-section-heading">Styremedlemmer</h3>
     <ul class="styre-grid" role="list">
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/anette-seljeli.jpg" alt="Anette Seljeli" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/anette-seljeli.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Anette Seljeli</p>
         <p class="styre-card-role">Styremedlem</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/borge-masterdalshei.jpg" alt="Børge Masterdalshei" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/borge-masterdalshei.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Børge Masterdalshei</p>
         <p class="styre-card-role">Styremedlem</p>
       </li>
@@ -465,7 +467,7 @@
         <p class="styre-card-role">Styremedlem</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/morten-lage-jacobsen.jpg" alt="Morten Lage Jacobsen" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/morten-lage-jacobsen.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Morten Lage Jacobsen</p>
         <p class="styre-card-role">Styremedlem</p>
       </li>
@@ -479,7 +481,7 @@
     <h3 class="styre-section-heading">Ungdomskontakt</h3>
     <ul class="styre-grid" role="list">
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/konrad-feyling-gruber.jpg" alt="Konrad Feyling Gruber" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/konrad-feyling-gruber.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Konrad Feyling Gruber</p>
         <p class="styre-card-role">Ungdomskontakt</p>
       </li>
@@ -493,7 +495,7 @@
         <p class="styre-card-role">Varamedlem</p>
       </li>
       <li class="styre-card">
-        <div class="styre-portrait"><img src="assets/styret/marita-solfjeld.jpg" alt="Marita Solfjeld" width="600" height="600" loading="lazy" /></div>
+        <div class="styre-portrait"><img src="assets/styret/marita-solfjeld.jpg" alt="" width="600" height="600" loading="lazy" /></div>
         <p class="styre-card-name">Marita Solfjeld</p>
         <p class="styre-card-role">Varamedlem</p>
       </li>
@@ -555,9 +557,9 @@
         <div class="embed-consent" data-embed="map" data-title="Kart over Søndre gate 13, Mo i Rana" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1716.5143038266282!2d14.142073316158703!3d66.31476477913348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x467f4e51f3d34f05%3A0x3e30c8a19b47b57c!2sS%C3%B8ndre%20gate%2013%2C%208624%20Mo%20i%20Rana!5e0!3m2!1sno!2sno!4v1700000000000!5m2!1sno!2sno">
           <svg class="embed-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
           <p><strong>Søndre gate 13, 8624 Mo i Rana</strong></p>
-          <p class="prose">Kartet hentes fra Google når du trykker på knappen. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
+          <p class="prose">Når du trykker på knappen, hentes kartet fra Google, som mottar IP-adressen din og kan sette informasjonskapsler. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
           <div class="embed-actions">
-            <button type="button" class="btn btn-red embed-load">Vis kart</button>
+            <button type="button" class="btn btn-red embed-load" hidden>Vis kart</button>
             <a class="btn btn-outline-red" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%B8ndre+gate+13%2C+8624+Mo+i+Rana">Åpne i Google Maps</a>
           </div>
         </div>

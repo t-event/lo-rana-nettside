@@ -20,6 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 
 :root {
   --red:        #C8102E;
@@ -55,14 +56,17 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
 
 /* Lenker i brødtekst skal være understreket (WCAG 1.4.1) */
-.prose a,
-.text-link {
+.prose a {
   color: var(--red);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-.prose a:hover, .text-link:hover { text-decoration-thickness: 2px; }
+.prose a:hover { text-decoration-thickness: 2px; }
+.prose a.btn { text-decoration: none; }
+.prose a.btn-red { color: var(--white); }
+.prose a.btn-outline-red { color: var(--red); }
+.prose a.btn-outline-red:hover { color: var(--white); }
 
 /* Synlig tastaturfokus */
 :focus-visible {
@@ -70,7 +74,6 @@ img { display: block; max-width: 100%; height: auto; }
   outline-offset: 3px;
   border-radius: 2px;
 }
-.on-dark :focus-visible,
 header :focus-visible,
 #hjem :focus-visible,
 footer :focus-visible { outline-color: var(--white); }
@@ -112,7 +115,8 @@ header {
 }
 header.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.28); }
 
-nav {
+header nav,
+.header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -258,7 +262,6 @@ nav {
 
 /* ══════════ SEKSJONER – felles ══════════ */
 section { padding: 6rem 2rem; }
-section[id] { scroll-margin-top: var(--header-h); }
 
 .section-label {
   font-size: 0.78rem;
@@ -296,7 +299,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   gap: 5rem;
   align-items: center;
 }
-.om-oss-text p { color: #444; margin-bottom: 1.25rem; font-size: 1rem; line-height: 1.8; }
+.om-oss-text p:not([class]) { color: #444; margin-bottom: 1.25rem; font-size: 1rem; line-height: 1.8; }
 .om-oss-text .btn { margin-top: 0.5rem; }
 
 .om-oss-stat-block {
@@ -353,6 +356,7 @@ section[id] { scroll-margin-top: var(--header-h); }
   gap: 1.5rem;
   margin-bottom: 2rem;
   counter-reset: steg;
+  align-items: start;
 }
 .hjelp-step {
   background: var(--white);
@@ -380,12 +384,13 @@ section[id] { scroll-margin-top: var(--header-h); }
 .hjelp-step p + p { margin-top: 0.6rem; }
 
 .forbund-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
 }
 a.forbund-link {
+  flex: 1 1 140px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -401,7 +406,7 @@ a.forbund-link {
   transition: background 0.2s, color 0.2s;
 }
 a.forbund-link:hover { background: var(--red); color: var(--white); }
-a.forbund-link.alle { background: var(--red); color: var(--white); grid-column: 1 / -1; }
+a.forbund-link.alle { background: var(--red); color: var(--white); flex-basis: 100%; }
 a.forbund-link.alle:hover { background: var(--red-hover); border-color: var(--red-hover); }
 
 .hjelp-extra { font-size: 0.95rem; color: var(--text-muted); max-width: 900px; }
@@ -475,7 +480,7 @@ a.forbund-link.alle:hover { background: var(--red-hover); border-color: var(--re
   gap: 4rem;
   align-items: start;
 }
-.nyheter-text p { color: #444; font-size: 1rem; margin-bottom: 1.5rem; }
+.nyheter-text p:not([class]) { color: #444; font-size: 1rem; margin-bottom: 1.5rem; }
 .social-buttons { display: flex; flex-direction: column; gap: 0.75rem; max-width: 420px; }
 .social-buttons .btn { justify-content: flex-start; text-transform: none; letter-spacing: 0; font-size: 1rem; }
 
@@ -530,6 +535,9 @@ a.ressurs-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: transl
   flex-shrink: 0;
 }
 .ressurs-icon svg { width: 18px; height: 18px; fill: var(--white); }
+/* Siste kort alene på raden får full bredde */
+@media (min-width: 901px) { .ressurs-grid > :last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+@media (min-width: 601px) and (max-width: 900px) { .ressurs-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 a.ressurs-card h3 { font-size: 0.98rem; font-weight: 700; }
 a.ressurs-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
 
@@ -573,7 +581,7 @@ a.ressurs-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.
   color: var(--text-muted);
   letter-spacing: 0.02em;
 }
-.styre-card-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+.styre-card-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; line-height: 1.35; }
 .styre-card-role {
   font-size: 0.78rem;
   font-weight: 600;
@@ -606,6 +614,7 @@ a.ressurs-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.
 .map-wrap { border-radius: 6px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
 .map-wrap .embed-consent { min-height: 380px; border: 0; border-radius: 0; }
 .map-wrap .embed-frame { height: 380px; border-radius: 0; }
+.map-wrap .embed-frame:focus-visible, .fb-wrap .embed-frame:focus-visible { outline-offset: -3px; }
 
 /* ══════════ FOOTER ══════════ */
 footer { background: var(--red-dark); color: var(--white); border-top: 6px solid var(--red); }
@@ -679,6 +688,10 @@ footer { background: var(--red-dark); color: var(--white); border-top: 6px solid
     background: var(--red-mid);
     padding: 0.5rem 0 1rem;
     box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .nav-links.open { display: flex; }
   .nav-links a { display: block; padding: 0.85rem 2rem; border-bottom: none; font-size: 1rem; }
@@ -720,6 +733,14 @@ footer { background: var(--red-dark); color: var(--white); border-top: 6px solid
   .map-wrap .embed-frame { height: 300px; }
 }
 
+@media (max-width: 360px) {
+  .styre-card-role { letter-spacing: 0; font-size: 0.7rem; }
+}
+
+@media (forced-colors: active) {
+  .hamburger span { background: CanvasText; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -733,11 +754,19 @@ footer { background: var(--red-dark); color: var(--white); border-top: 6px solid
   #hjem::before { display: none; }
   .hero-eyebrow, .hero-sub { color: #000; }
   .hero-title em { color: #000; }
-  section { padding: 1rem 0; break-inside: avoid-page; }
+  section { padding: 1rem 0; }
+  h2, h3 { break-after: avoid; }
+  .card, .hjelp-step, .styre-card, .stat-card { break-inside: avoid; }
   footer { background: none; color: #000; border: 0; }
   .footer-brand p, .footer-bottom, .footer-nav-list a, .footer-nav-heading { color: #000; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; font-weight: 400; }
   .forbund-link, .ressurs-card { break-inside: avoid; }
+  .forbund-link::after, .btn::after, a[href^="#"]::after { content: none !important; }
+  a.forbund-link, a.forbund-link.alle { background: none; color: #000; border-color: #000; }
+  .hjelp-step::before { background: none; color: #000; border: 2px solid #000; }
+  .stat-card.accent { background: none; color: #000; border: 1px solid #000; }
+  .stat-card.accent .stat-label { color: #000; }
+  .card-more summary { display: none; }
 }
 
 /* ══════════ UNDERSIDER (personvern, 404) ══════════ */
