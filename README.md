@@ -25,6 +25,7 @@ Nettsiden til LO i Rana og omegn, LOs lokalorganisasjon for Rana, Hemnes, Nesna 
 ├── personvern.html       # Personvernerklæring
 ├── 404.html              # Vises når en side ikke finnes
 ├── css/style.css         # Utseende (farger, skrift, oppsett)
+├── css/nojs.css          # Meny uten JavaScript
 ├── js/main.js            # Meny, kort og «klikk for å vise» Facebook/kart
 ├── assets/
 │   ├── styret/           # Portretter av styret, 600×600 px JPEG
@@ -54,14 +55,14 @@ Nettsiden til LO i Rana og omegn, LOs lokalorganisasjon for Rana, Hemnes, Nesna 
 5. I `index.html`, finn personens `<li class="styre-card">` og bytt ut `<div class="styre-initialer" ...>XX</div>` med:
 
 ```html
-<img src="assets/styret/fornavn-etternavn.jpg" alt="Fullt navn" width="600" height="600" loading="lazy" />
+<img src="assets/styret/fornavn-etternavn.jpg" alt="" width="600" height="600" loading="lazy" />
 ```
 
 **Nytt styremedlem:** kopier en hel blokk og endre navn, rolle og bilde:
 
 ```html
 <li class="styre-card">
-  <div class="styre-portrait"><img src="assets/styret/fornavn-etternavn.jpg" alt="Fullt navn" width="600" height="600" loading="lazy" /></div>
+  <div class="styre-portrait"><img src="assets/styret/fornavn-etternavn.jpg" alt="" width="600" height="600" loading="lazy" /></div>
   <p class="styre-card-name">Fullt navn</p>
   <p class="styre-card-role">Styremedlem</p>
 </li>
@@ -84,7 +85,7 @@ Siden oppdateres automatisk på [lo-rana.no](https://lo-rana.no) innen 1–2 min
 
 - **Ingen informasjonskapsler eller sporing** før besøkende selv velger det. Facebook-innlegg og Google-kart lastes først ved klikk, og skrifttypen ligger lokalt. Derfor trengs ingen cookie-banner (ekomloven § 3-15).
 - Hvis dere legger til nye tjenester (statistikk, skjema, innebygde videoer o.l.), må `personvern.html` oppdateres, og innholdet bør lastes på samme «klikk for å vise»-måte.
-- Nettsiden skal oppfylle kravene til universell utforming (WCAG 2.0 AA). Bruk understreket lenketekst, alt-tekst på bilder og god kontrast når dere endrer noe.
+- Nettsiden skal oppfylle kravene til universell utforming (lovkravet er WCAG 2.0 AA; WCAG 2.1 AA anbefales). Bruk understreket lenketekst, alt-tekst på bilder og god kontrast når dere endrer noe.
 
 ## Sosiale medier
 
