@@ -1,0 +1,7 @@
+/* Brukes bare når JavaScript er slått av: vis menyen som en vanlig liste i stedet for hamburgermeny */
+@media (max-width: 960px) {
+  .hamburger { display: none !important; }
+  header nav { height: auto; flex-wrap: wrap; padding-block: 0.5rem; }
+  .nav-links { display: flex !important; position: static; flex-direction: row; flex-wrap: wrap; background: none; box-shadow: none; padding: 0; width: 100%; }
+  .nav-links a { padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+}
